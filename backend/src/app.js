@@ -1,6 +1,7 @@
 import express from "express";
 import cookieParser from "cookie-parser";
 import userRoutes from "../routes/user.routes.js";
+import adminCatalogRoutes from "../routes/admin-catalog.routes.js";
 import { authMiddleware } from "../middleware/auth.middleware.js";
 import { adminMiddleware } from "../middleware/admin.middleware.js";
 
@@ -13,7 +14,8 @@ app.use(cookieParser());
 
 // Routes
 app.use("/api/auth", userRoutes);
-app.use("/api/admin", authMiddleware, adminMiddleware);
+
+app.use("/api/admin", authMiddleware, adminMiddleware, adminCatalogRoutes);
 
 
 export default app;
